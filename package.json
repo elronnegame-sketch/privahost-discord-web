@@ -1,0 +1,36 @@
+{
+  "name": "privahost-discord",
+  "version": "1.0.0",
+  "description": "Discord (discord.com/app) dans une fenêtre dédiée aux couleurs de PrivaHost, compatible macOS 10.13+",
+  "main": "main.js",
+  "author": "PrivaHost",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "26.6.10",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "fr.privahost.discord",
+    "productName": "PrivaHost Discord",
+    "icon": "icon.png",
+    "files": ["main.js", "icon.png"],
+    "mac": {
+      "target": ["zip"],
+      "category": "public.app-category.productivity",
+      "identity": null,
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Discord utilise le micro pour les appels vocaux.",
+        "NSCameraUsageDescription": "Discord utilise la caméra pour les appels vidéo."
+      },
+      "artifactName": "PrivaHost-Discord-macOS-${arch}.${ext}"
+    },
+    "win": {
+      "target": [{ "target": "zip", "arch": ["x64"] }],
+      "signAndEditExecutable": false,
+      "artifactName": "PrivaHost-Discord-Windows-${arch}.${ext}"
+    }
+  }
+}
